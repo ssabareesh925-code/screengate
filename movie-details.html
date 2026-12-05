@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Movie Details | SCREENGATE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/movie-details.css">
+</head>
+
+<body>
+
+  <div class="announcement">✦ EVERY STORY DESERVES THE BIG SCREEN</div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">S</span>
+      <span class="brand-name">SCREEN<span>GATE</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="movies.html" class="active">Movies</a>
+      <a href="index.html#coming">Coming Soon</a>
+      <a href="theatres.html">Cinemas</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="my-bookings.html" class="booking-link">My Bookings</a>
+      <a href="login.html" class="account-button">Sign In ↗</a>
+    </div>
+
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main id="movieDetails">
+
+    <div class="details-loading">
+      <div class="loading-symbol">S.</div>
+      <p>PREPARING YOUR CINEMATIC EXPERIENCE...</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>© 2026 SCREENGATE. ALL RIGHTS RESERVED.</span>
+      <span>CRAFTED FOR THE LOVE OF CINEMA.</span>
+    </div>
+  </footer>
+
+  <div class="trailer-modal" id="trailerModal">
+    <div class="trailer-content">
+      <button id="closeTrailer" class="trailer-close" aria-label="Close trailer">✕</button>
+      <p class="eyebrow">OFFICIAL TRAILER</p>
+      <h2>Experience the <em>Preview.</em></h2>
+      <p>Find the film's official trailer on YouTube.</p>
+      <a href="#" id="trailerLink" target="_blank" rel="noopener noreferrer" class="gold-button">
+        WATCH TRAILER ↗
+      </a>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/movie-details.js"></script>
+</body>
+</html>
