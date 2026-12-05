@@ -4,84 +4,340 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover premium SCREENGATE demo cinemas and explore showtimes.">
+
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Discover premium SCREENGATE cinemas. Explore theatres, compare formats and find your next cinematic experience.">
+
   <title>Discover Cinemas | SCREENGATE</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/theatres.css">
+
+  <!-- Page-specific structural safeguards -->
+  <style>
+    .site-header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header .brand {
+      flex-shrink: 0;
+    }
+
+    .site-header .brand-name {
+      color: var(--ivory);
+    }
+
+    .site-header .brand-name span {
+      color: var(--gold);
+    }
+
+    .theatre-hero {
+      isolation: isolate;
+    }
+
+    .theatre-grid {
+      align-items: stretch;
+    }
+
+    .theatre-grid > * {
+      min-width: 0;
+    }
+
+    .theatre-grid .theatre-card {
+      background: #121214 !important;
+      color: var(--ivory);
+    }
+
+    .theatre-grid img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-footer .brand {
+      color: var(--gold);
+    }
+
+    @media(max-width:760px) {
+      .site-header .nav-links {
+        z-index: 110;
+      }
+
+      .site-header .nav-actions {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span>✦</span> SCREENGATE</a>
-    <nav class="nav-links">
+
+  <!-- =================================
+       NAVIGATION
+  ================================== -->
+
+  <header class="navbar site-header">
+
+    <a class="brand" href="index.html" aria-label="SCREENGATE Home">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">SCREEN<span>GATE</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="movies.html">Movies</a>
       <a class="active" href="theatres.html">Cinemas</a>
       <a href="my-bookings.html">My Bookings</a>
     </nav>
-    <a class="header-cta" href="login.html">Sign In ↗</a>
-    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+
+    <div class="nav-actions">
+      <a class="account-button" href="login.html">
+        Sign In <span>↗</span>
+      </a>
+    </div>
+
+    <button
+      class="mobile-menu"
+      id="mobileMenu"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
   </header>
 
+
   <main>
+
+    <!-- =================================
+         CINEMATIC HERO
+    ================================== -->
+
     <section class="theatre-hero">
-      <div class="hero-overlay"></div>
+
       <div class="theatre-hero-content">
-        <span class="eyebrow">✦ YOUR NEXT CINEMATIC EXPERIENCE</span>
-        <h1>Find Your <em>Screen.</em></h1>
-        <p>Discover spaces where every frame becomes an experience.</p>
+
+        <span class="eyebrow">
+          ✦ YOUR NEXT CINEMATIC EXPERIENCE
+        </span>
+
+        <h1>
+          Find Your <em>Screen.</em>
+        </h1>
+
+        <p>
+          Discover exceptional cinema spaces where
+          extraordinary stories meet unforgettable experiences.
+        </p>
+
         <div class="hero-location">
-          <span>⌖</span>
-          <select id="citySelect" aria-label="Select city">
-            <option>Coimbatore</option>
-            <option>Chennai</option>
-            <option>Bengaluru</option>
-            <option>Mumbai</option>
+
+          <span aria-hidden="true">⌖</span>
+
+          <select id="citySelect" aria-label="Select your city">
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
           </select>
+
         </div>
+
       </div>
+
     </section>
 
-    <section class="theatre-section">
+
+    <!-- =================================
+         CINEMA DIRECTORY
+    ================================== -->
+
+    <section class="theatre-section" id="cinemas">
+
       <div class="section-heading">
+
         <div>
-          <span class="eyebrow">THE ART OF THE BIG SCREEN</span>
-          <h2>Explore <em>Cinemas.</em></h2>
-          <p>Choose the atmosphere for your next story.</p>
+
+          <span class="eyebrow">
+            THE ART OF THE BIG SCREEN
+          </span>
+
+          <h2>
+            Explore <em>Cinemas.</em>
+          </h2>
+
+          <p>
+            Choose the atmosphere for your next story.
+          </p>
+
         </div>
-        <span class="demo-label">DEMO CINEMA DIRECTORY</span>
+
+        <span class="demo-label">
+          ✦ DEMO CINEMA DIRECTORY
+        </span>
+
       </div>
+
+
+      <!-- SEARCH AND FILTERS -->
 
       <div class="theatre-toolbar">
-        <input id="theatreSearch" type="search" placeholder="Search cinema or area...">
-        <div class="format-filters">
-          <button class="active" data-format="All">All Formats</button>
-          <button data-format="2D">2D</button>
-          <button data-format="3D">3D</button>
-          <button data-format="IMAX">IMAX</button>
+
+        <input
+          type="search"
+          id="theatreSearch"
+          placeholder="Search cinemas or locations..."
+          aria-label="Search cinemas">
+
+        <div class="format-filters" aria-label="Filter cinema formats">
+
+          <button type="button" class="active" data-format="All">
+            All Formats
+          </button>
+
+          <button type="button" data-format="2D">
+            2D
+          </button>
+
+          <button type="button" data-format="3D">
+            3D
+          </button>
+
+          <button type="button" data-format="IMAX">
+            IMAX
+          </button>
+
         </div>
+
       </div>
 
-      <div class="theatre-count" id="theatreCount">00 CINEMAS</div>
-      <div class="theatre-grid" id="theatreGrid"></div>
+
+      <!-- CINEMA COUNT -->
+
+      <div
+        class="theatre-count"
+        id="theatreCount"
+        aria-live="polite">
+        00 CINEMAS
+      </div>
+
+
+      <!-- DYNAMIC CINEMA CARDS -->
+
+      <div
+        class="theatre-grid"
+        id="theatreGrid"
+        aria-live="polite">
+
+        <!-- Cinema cards are rendered by theatres.js -->
+
+      </div>
+
     </section>
+
+
+    <!-- =================================
+         CINEMA BRAND STATEMENT
+    ================================== -->
 
     <section class="cinema-note">
-      <span>✦</span>
+
+      <span aria-hidden="true">✦</span>
+
       <div>
-        <h3>More than a place to watch.</h3>
-        <p>A space to feel every story. A screen to remember every moment.</p>
+
+        <h3>
+          More than a place to watch.
+        </h3>
+
+        <p>
+          A space to feel every story.
+          A screen to remember every moment.
+        </p>
+
       </div>
+
     </section>
+
   </main>
 
+
+  <!-- =================================
+       FOOTER
+  ================================== -->
+
   <footer class="site-footer">
-    <a class="brand" href="index.html">✦ SCREENGATE</a>
-    <p>Reimagining the way you experience cinema.</p>
-    <small>© 2026 SCREENGATE · DEMONSTRATION PLATFORM</small>
+
+    <a class="brand" href="index.html">
+      ✦ SCREENGATE
+    </a>
+
+    <p>
+      Reimagining the way you experience cinema.
+    </p>
+
+    <small>
+      © 2026 SCREENGATE · DEMONSTRATION PLATFORM
+    </small>
+
   </footer>
+
+
+  <!-- =================================
+       EXISTING JAVASCRIPT
+  ================================== -->
 
   <script src="js/theatre-data.js"></script>
   <script src="js/theatres.js"></script>
+
+  <!-- Mobile navigation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const menuButton = document.getElementById("mobileMenu");
+      const navigation = document.getElementById("navLinks");
+
+      if (menuButton && navigation) {
+
+        menuButton.addEventListener("click", function () {
+
+          const isOpen = navigation.classList.toggle("open");
+
+          menuButton.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+          );
+
+          menuButton.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        navigation.querySelectorAll("a").forEach(function (link) {
+
+          link.addEventListener("click", function () {
+
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "☰";
+
+          });
+
+        });
+
+      }
+
+    });
+  </script>
+
 </body>
 </html>
