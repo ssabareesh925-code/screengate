@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <strong>₹${theatre.priceFrom}</strong>
             </div>
             <a class="theatre-select-btn"
-               href="showtimes.html?theatre=${encodeURIComponent(theatre.id)}">
+               href="showtimes.html?theatre=${encodeURIComponent(theatre.id)}${params.get("movie") ? `&movie=${encodeURIComponent(params.get("movie"))}` : ""}"
               VIEW SHOWTIMES ↗
             </a>
           </div>
