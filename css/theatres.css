@@ -1,0 +1,377 @@
+
+.theatre-hero {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 90px 8%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(8,8,10,.97), rgba(8,8,10,.66), rgba(8,8,10,.35)),
+    url("https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1800&q=90") center/cover;
+}
+
+.theatre-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.eyebrow {
+  color: var(--gold, #c9a66b);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.theatre-hero h1 {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(48px, 7vw, 86px);
+  line-height: 1.05;
+  margin: 22px 0;
+  color: var(--ivory, #f5f0e7);
+}
+
+.theatre-hero h1 em,
+.section-heading h2 em {
+  color: var(--gold, #c9a66b);
+  font-weight: 400;
+}
+
+.theatre-hero p,
+.section-heading p {
+  color: #aaa6a0;
+  line-height: 1.8;
+}
+
+.hero-location {
+  margin-top: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(201,166,107,.5);
+  background: rgba(10,10,12,.75);
+  padding: 12px 18px;
+  color: var(--gold, #c9a66b);
+}
+
+.hero-location select {
+  border: 0;
+  outline: 0;
+  color: #f4eee4;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero-location option {
+  color: #171717;
+}
+
+.theatre-section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  color: var(--ivory, #f5f0e7);
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(36px, 5vw, 55px);
+  margin: 14px 0 8px;
+}
+
+.demo-label {
+  color: #b8a78c;
+  border: 1px solid rgba(201,166,107,.35);
+  padding: 10px 14px;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  white-space: nowrap;
+}
+
+.theatre-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.theatre-toolbar input {
+  flex: 1 1 240px;
+  min-width: 0;
+  background: #141416;
+  color: #f5f0e7;
+  border: 1px solid #353438;
+  padding: 14px 17px;
+  outline: none;
+}
+
+.theatre-toolbar input:focus {
+  border-color: var(--gold, #c9a66b);
+}
+
+.format-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.format-filters button {
+  padding: 12px 17px;
+  background: #151517;
+  border: 1px solid #363438;
+  color: #aaa6a0;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 11px;
+}
+
+.format-filters button:hover,
+.format-filters button.active {
+  color: #17130d;
+  background: var(--gold, #c9a66b);
+  border-color: var(--gold, #c9a66b);
+}
+
+.theatre-count {
+  color: #8d8984;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 30px 0 17px;
+}
+
+.theatre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.theatre-card {
+  background: #121214;
+  border: 1px solid #29282a;
+  overflow: hidden;
+  transition: transform .3s, border-color .3s;
+}
+
+.theatre-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,166,107,.65);
+}
+
+.theatre-image {
+  height: 205px;
+  position: relative;
+  overflow: hidden;
+}
+
+.theatre-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.theatre-card:hover .theatre-image img {
+  transform: scale(1.06);
+}
+
+.theatre-image::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, #121214);
+}
+
+.theatre-image span {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  right: 15px;
+  background: rgba(8,8,10,.8);
+  color: var(--gold, #c9a66b);
+  padding: 8px 11px;
+  font-size: 10px;
+}
+
+.theatre-card-body {
+  padding: 21px;
+}
+
+.theatre-card-body .area {
+  color: var(--gold, #c9a66b);
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+
+.theatre-card-body h3 {
+  color: #f5f0e7;
+  font-family: var(--display, Georgia, serif);
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.theatre-card-body p {
+  color: #99959a;
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.theatre-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0;
+}
+
+.theatre-meta span {
+  color: #c0b9ae;
+  border: 1px solid #343237;
+  padding: 6px 8px;
+  font-size: 9px;
+}
+
+.theatre-features {
+  color: #918d87;
+  font-size: 11px;
+  line-height: 1.8;
+  min-height: 40px;
+}
+
+.theatre-card-bottom {
+  border-top: 1px solid #302e30;
+  margin-top: 18px;
+  padding-top: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price-from {
+  color: #a9a39a;
+  font-size: 10px;
+}
+
+.price-from strong {
+  display: block;
+  color: var(--gold, #c9a66b);
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.theatre-select-btn {
+  display: inline-block;
+  background: var(--gold, #c9a66b);
+  color: #15120e;
+  padding: 12px 14px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  transition: .2s;
+}
+
+.theatre-select-btn:hover {
+  background: #f0d6a6;
+}
+
+.empty-theatres {
+  grid-column: 1/-1;
+  padding: 55px 20px;
+  text-align: center;
+  color: #aaa;
+  border: 1px dashed #444;
+}
+
+.cinema-note {
+  margin: 0 8% 85px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: linear-gradient(110deg, #211a18, #151416);
+  border: 1px solid rgba(201,166,107,.25);
+}
+
+.cinema-note > span {
+  color: var(--gold, #c9a66b);
+  font-size: 30px;
+}
+
+.cinema-note h3 {
+  color: #f5f0e7;
+  font-family: var(--display, Georgia, serif);
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.cinema-note p {
+  color: #aaa;
+  margin: 0;
+  font-size: 12px;
+}
+
+.site-footer {
+  padding: 45px 8%;
+  border-top: 1px solid #29282a;
+  text-align: center;
+  color: #89858a;
+}
+
+.site-footer .brand {
+  display: inline-block;
+  color: var(--gold, #c9a66b);
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.site-footer p {
+  font-size: 12px;
+  margin: 14px 0 24px;
+}
+
+.site-footer small {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 1000px) {
+  .theatre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .theatre-hero {
+    min-height: 370px;
+    padding: 75px 6%;
+  }
+
+  .theatre-section {
+    padding: 60px 6%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .theatre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cinema-note {
+    margin: 0 6% 60px;
+    padding: 24px;
+  }
+}
