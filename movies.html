@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Explore Movies | SCREENGATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/movies.css">
+</head>
+<body>
+
+  <div class="announcement">✦ THE WORLD OF CINEMA, ALL IN ONE PLACE</div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">S</span>
+      <span class="brand-name">SCREEN<span>GATE</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="movies.html" class="active">Movies</a>
+      <a href="index.html#coming">Coming Soon</a>
+      <a href="theatres.html">Cinemas</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="my-bookings.html" class="booking-link">My Bookings</a>
+      <a href="login.html" class="account-button">Sign In ↗</a>
+    </div>
+
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="catalogue-hero">
+      <div class="catalogue-backdrop"></div>
+      <div class="catalogue-hero-content">
+        <p class="eyebrow">YOUR CINEMA DESTINATION</p>
+        <h1>Explore the <em>Movies.</em></h1>
+        <p>Discover extraordinary stories, legendary performances and unforgettable cinematic experiences.</p>
+      </div>
+    </section>
+
+    <section class="catalogue-section">
+      <div class="catalogue-top">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Find your <em>film.</em></h2>
+        </div>
+        <span id="resultCount">06 FILMS</span>
+      </div>
+
+      <div class="catalogue-search">
+        <span>⌕</span>
+        <input type="search" id="catalogueSearch" placeholder="Search movies, genres or directors...">
+      </div>
+
+      <div class="catalogue-filters" id="catalogueFilters">
+        <button class="filter active" data-genre="All">All Films</button>
+        <button class="filter" data-genre="Action">Action</button>
+        <button class="filter" data-genre="Drama">Drama</button>
+        <button class="filter" data-genre="Sci-Fi">Sci-Fi</button>
+        <button class="filter" data-genre="Thriller">Thriller</button>
+      </div>
+
+      <div class="catalogue-grid" id="catalogueGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>© 2026 SCREENGATE. ALL RIGHTS RESERVED.</span>
+      <span>CRAFTED FOR THE LOVE OF CINEMA.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/movies-page.js"></script>
+</body>
+</html>
