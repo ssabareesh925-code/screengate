@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="SCREENGATE — Discover films, explore cinemas and experience the magic of movies.">
+  <title>SCREENGATE — Cinema Reimagined</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+  <div class="announcement">
+    <span>✦</span> YOUR NEXT CINEMATIC EXPERIENCE STARTS HERE
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">S</span>
+      <span class="brand-name">SCREEN<span>GATE</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#coming">Coming Soon</a>
+      <a href="theatres.html">Cinemas</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="search-trigger" id="searchTrigger" aria-label="Search movies">⌕</button>
+      <a href="my-bookings.html" class="booking-link">My Bookings</a>
+      <a href="login.html" class="account-button">Sign In <span>↗</span></a>
+    </div>
+
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content reveal">
+        <div class="hero-tag">
+          <span class="live-dot"></span>
+          THE FEATURED EXPERIENCE
+        </div>
+
+        <p class="hero-kicker">AN EXPERIENCE BEYOND THE ORDINARY</p>
+
+        <h1>THE MAGIC<br>BEGINS <em>HERE.</em></h1>
+
+        <p class="hero-description">
+          Great stories deserve the big screen.
+          Discover extraordinary films and find your perfect cinema experience.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#movies" class="gold-button">EXPLORE MOVIES <span>↗</span></a>
+          <a href="#coming" class="outline-button">DISCOVER MORE</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>01</span>
+          <div class="hero-progress"><span></span></div>
+          <span>FEATURED CINEMA COLLECTION</span>
+        </div>
+      </div>
+
+      <div class="hero-side-text">A NEW WAY TO EXPERIENCE CINEMA</div>
+      <div class="hero-bottom-label">SCREENGATE ORIGINAL EXPERIENCE · 2026</div>
+    </section>
+
+    <!-- QUICK INFORMATION -->
+    <section class="experience-strip">
+      <div>
+        <span class="strip-icon">✦</span>
+        <span>DISCOVER STORIES</span>
+      </div>
+      <div>
+        <span class="strip-icon">◈</span>
+        <span>CHOOSE YOUR CINEMA</span>
+      </div>
+      <div>
+        <span class="strip-icon">▦</span>
+        <span>RESERVE YOUR SEAT</span>
+      </div>
+      <div>
+        <span class="strip-icon">⌁</span>
+        <span>LIVE THE EXPERIENCE</span>
+      </div>
+    </section>
+
+    <!-- MOVIES -->
+    <section class="section movies-section" id="movies">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE WORLD OF CINEMA</p>
+          <h2>Now <em>Showing</em></h2>
+          <p class="section-description">Stories worth experiencing on the big screen.</p>
+        </div>
+
+        <a href="movies.html" class="text-link">VIEW ALL MOVIES <span>↗</span></a>
+      </div>
+
+      <div class="movie-toolbar">
+        <div class="genre-filters" id="genreFilters">
+          <button class="filter active" data-genre="All">All Films</button>
+          <button class="filter" data-genre="Action">Action</button>
+          <button class="filter" data-genre="Drama">Drama</button>
+          <button class="filter" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="filter" data-genre="Thriller">Thriller</button>
+        </div>
+
+        <div class="movie-count" id="movieCount">06 FILMS</div>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <!-- CINEMA EXPERIENCE -->
+    <section class="cinema-feature">
+      <div class="cinema-feature-image"></div>
+      <div class="cinema-feature-content">
+        <p class="eyebrow">BEYOND THE SCREEN</p>
+        <h2>Every seat.<br>Every sound.<br><em>Every moment.</em></h2>
+        <p>
+          Find a cinema that transforms an ordinary evening
+          into an extraordinary memory.
+        </p>
+        <a href="theatres.html" class="gold-button">EXPLORE CINEMAS <span>↗</span></a>
+      </div>
+      <div class="cinema-number">02 / THE EXPERIENCE</div>
+    </section>
+
+    <!-- COMING SOON -->
+    <section class="section coming-section" id="coming">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE STORIES AWAITING YOU</p>
+          <h2>Coming <em>Soon</em></h2>
+          <p class="section-description">The next chapter of cinema is almost here.</p>
+        </div>
+        <a href="movies.html?category=upcoming" class="text-link">EXPLORE UPCOMING <span>↗</span></a>
+      </div>
+
+      <div class="coming-grid" id="comingGrid"></div>
+    </section>
+
+    <!-- BRAND STATEMENT -->
+    <section class="brand-statement">
+      <p class="eyebrow">THE SCREENGATE PHILOSOPHY</p>
+      <h2>NOT JUST A MOVIE.<br><em>A MOMENT TO REMEMBER.</em></h2>
+      <p>Discover. Reserve. Experience.</p>
+      <div class="statement-mark">S.</div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">S</span>
+          <span class="brand-name">SCREEN<span>GATE</span></span>
+        </a>
+        <p>Reimagining the way you experience cinema.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="#movies">Now Showing</a>
+        <a href="#coming">Coming Soon</a>
+        <a href="theatres.html">Cinemas</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>YOUR ACCOUNT</h4>
+        <a href="login.html">Sign In</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a href="profile.html">My Profile</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>INFORMATION</h4>
+        <a href="#">About SCREENGATE</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SCREENGATE. ALL RIGHTS RESERVED.</span>
+      <span>CRAFTED FOR THE LOVE OF CINEMA.</span>
+    </div>
+  </footer>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-panel">
+      <button class="search-close" id="searchClose">✕</button>
+      <p class="eyebrow">FIND YOUR NEXT EXPERIENCE</p>
+      <h2>Search <em>Movies.</em></h2>
+      <input type="search" id="movieSearch" placeholder="Search titles or genres..." autocomplete="off">
+      <p class="search-hint">Press ESC to close</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
