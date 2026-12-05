@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover premium SCREENGATE demo cinemas and explore showtimes.">
+  <title>Discover Cinemas | SCREENGATE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/theatres.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>✦</span> SCREENGATE</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="movies.html">Movies</a>
+      <a class="active" href="theatres.html">Cinemas</a>
+      <a href="my-bookings.html">My Bookings</a>
+    </nav>
+    <a class="header-cta" href="login.html">Sign In ↗</a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main>
+    <section class="theatre-hero">
+      <div class="hero-overlay"></div>
+      <div class="theatre-hero-content">
+        <span class="eyebrow">✦ YOUR NEXT CINEMATIC EXPERIENCE</span>
+        <h1>Find Your <em>Screen.</em></h1>
+        <p>Discover spaces where every frame becomes an experience.</p>
+        <div class="hero-location">
+          <span>⌖</span>
+          <select id="citySelect" aria-label="Select city">
+            <option>Coimbatore</option>
+            <option>Chennai</option>
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="theatre-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE ART OF THE BIG SCREEN</span>
+          <h2>Explore <em>Cinemas.</em></h2>
+          <p>Choose the atmosphere for your next story.</p>
+        </div>
+        <span class="demo-label">DEMO CINEMA DIRECTORY</span>
+      </div>
+
+      <div class="theatre-toolbar">
+        <input id="theatreSearch" type="search" placeholder="Search cinema or area...">
+        <div class="format-filters">
+          <button class="active" data-format="All">All Formats</button>
+          <button data-format="2D">2D</button>
+          <button data-format="3D">3D</button>
+          <button data-format="IMAX">IMAX</button>
+        </div>
+      </div>
+
+      <div class="theatre-count" id="theatreCount">00 CINEMAS</div>
+      <div class="theatre-grid" id="theatreGrid"></div>
+    </section>
+
+    <section class="cinema-note">
+      <span>✦</span>
+      <div>
+        <h3>More than a place to watch.</h3>
+        <p>A space to feel every story. A screen to remember every moment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">✦ SCREENGATE</a>
+    <p>Reimagining the way you experience cinema.</p>
+    <small>© 2026 SCREENGATE · DEMONSTRATION PLATFORM</small>
+  </footer>
+
+  <script src="js/theatre-data.js"></script>
+  <script src="js/theatres.js"></script>
+</body>
+</html>
