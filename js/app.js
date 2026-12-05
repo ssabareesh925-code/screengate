@@ -1,188 +1,141 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-
-  const movieGrid = document.getElementById("movieGrid");
-  const comingGrid = document.getElementById("comingGrid");
-  const movieCount = document.getElementById("movieCount");
-
-  let activeGenre = "All";
-  let searchQuery = "";
-
-  // MOVIE CARDS
-  function renderMovies() {
-    const filtered = movies.filter(movie => {
-      const matchesGenre =
-        activeGenre === "All" || movie.genre === activeGenre;
-
-      const matchesSearch =
-        movie.title.toLowerCase().includes(searchQuery) ||
-        movie.genre.toLowerCase().includes(searchQuery);
-
-      return matchesGenre && matchesSearch;
-    });
-
-    movieCount.textContent =
-      `${String(filtered.length).padStart(2, "0")} FILMS`;
-
-    if (!filtered.length) {
-      movieGrid.innerHTML = `
-        <div class="empty-state">
-          <h3>No movies found</h3>
-          <p>Try another title or genre.</p>
-        </div>
-      `;
-      return;
-    }
-
-    movieGrid.innerHTML = filtered.map((movie, index) => `
-      <article class="movie-card" style="animation-delay:${index * 0.08}s">
-
-        <a href="movie-details.html?id=${encodeURIComponent(movie.id)}"
-           aria-label="View ${movie.title} details">
-
-          <div class="movie-poster">
-            <img
-              src="${movie.image}"
-              alt="${movie.title} cinematic artwork"
-              loading="lazy"
-            >
-
-            <div class="poster-overlay"></div>
-
-            <span class="movie-format">${movie.format}</span>
-            <span class="movie-rating">★ ${movie.rating}</span>
-
-            <div class="movie-poster-info">
-              <p>${movie.genre.toUpperCase()}</p>
-              <h3>${movie.title}</h3>
-            </div>
-          </div>
-
-          <div class="movie-info">
-            <h3>${movie.title}</h3>
-            <p>${movie.language} · ${movie.duration} · ${movie.certificate}</p>
-
-            <div class="movie-info-bottom">
-              <span>★ ${movie.rating}</span>
-              <span>EXPLORE FILM ↗</span>
-            </div>
-          </div>
-        </a>
-      </article>
-    `).join("");
+const movies = [
+  {
+    id: "interstellar",
+    title: "Interstellar",
+    tagline: "Mankind was born on Earth. It was never meant to die here.",
+    genre: "Sci-Fi",
+    certificate: "U/A",
+    duration: "2h 49m",
+    language: "English",
+    rating: "9.0",
+    format: "IMAX",
+    status: "now",
+    release: "2014",
+    director: "Christopher Nolan",
+    cast: ["Matthew McConaughey", "Anne Hathaway", "Jessica Chastain", "Michael Caine"],
+    description: "When Earth becomes increasingly uninhabitable, a team of explorers travels beyond the boundaries of our galaxy to discover whether mankind has a future among the stars.",
+    image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85",
+    backdrop: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90",
+    trailerSearch: "Interstellar official trailer"
+  },
+  {
+    id: "oppenheimer",
+    title: "Oppenheimer",
+    tagline: "The world forever changes.",
+    genre: "Drama",
+    certificate: "U/A",
+    duration: "3h 00m",
+    language: "English",
+    rating: "8.9",
+    format: "2D",
+    status: "now",
+    release: "2023",
+    director: "Christopher Nolan",
+    cast: ["Cillian Murphy", "Emily Blunt", "Robert Downey Jr.", "Matt Damon"],
+    description: "A dramatic exploration of the life and work of J. Robert Oppenheimer, the scientist whose discoveries helped usher in the atomic age.",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85",
+    backdrop: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=90",
+    trailerSearch: "Oppenheimer official trailer"
+  },
+  {
+    id: "the-batman",
+    title: "The Batman",
+    tagline: "Unmask the truth.",
+    genre: "Action",
+    certificate: "U/A",
+    duration: "2h 56m",
+    language: "English",
+    rating: "8.5",
+    format: "2D",
+    status: "now",
+    release: "2022",
+    director: "Matt Reeves",
+    cast: ["Robert Pattinson", "Zoë Kravitz", "Paul Dano", "Colin Farrell"],
+    description: "In his second year of fighting crime, Batman uncovers corruption in Gotham City and follows a trail of clues left by a mysterious criminal.",
+    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85",
+    backdrop: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90",
+    trailerSearch: "The Batman 2022 official trailer"
+  },
+  {
+    id: "dune",
+    title: "Dune: Part Two",
+    tagline: "Long live the fighters.",
+    genre: "Sci-Fi",
+    certificate: "U/A",
+    duration: "2h 46m",
+    language: "English",
+    rating: "8.8",
+    format: "IMAX",
+    status: "now",
+    release: "2024",
+    director: "Denis Villeneuve",
+    cast: ["Timothée Chalamet", "Zendaya", "Rebecca Ferguson", "Austin Butler"],
+    description: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
+    image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85",
+    backdrop: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2000&q=90",
+    trailerSearch: "Dune Part Two official trailer"
+  },
+  {
+    id: "inception",
+    title: "Inception",
+    tagline: "Your mind is the scene of the crime.",
+    genre: "Thriller",
+    certificate: "U/A",
+    duration: "2h 28m",
+    language: "English",
+    rating: "8.8",
+    format: "2D",
+    status: "now",
+    release: "2010",
+    director: "Christopher Nolan",
+    cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page", "Tom Hardy"],
+    description: "A skilled thief who steals secrets through dreams is offered a chance to have his criminal history erased by completing an almost impossible task.",
+    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+    backdrop: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=90",
+    trailerSearch: "Inception official trailer"
+  },
+  {
+    id: "avatar",
+    title: "Avatar",
+    tagline: "Enter the world beyond imagination.",
+    genre: "Sci-Fi",
+    certificate: "U/A",
+    duration: "2h 42m",
+    language: "English",
+    rating: "7.9",
+    format: "3D",
+    status: "now",
+    release: "2009",
+    director: "James Cameron",
+    cast: ["Sam Worthington", "Zoe Saldaña", "Sigourney Weaver", "Stephen Lang"],
+    description: "On the distant moon Pandora, a former Marine becomes part of a conflict between human ambitions and an extraordinary alien civilisation.",
+    image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85",
+    backdrop: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2000&q=90",
+    trailerSearch: "Avatar 2009 official trailer"
   }
+];
 
-  // COMING SOON
-  function renderUpcoming() {
-    comingGrid.innerHTML = upcomingMovies.map(movie => `
-      <article class="coming-card">
-        <img src="${movie.image}" alt="${movie.title}" loading="lazy">
-
-        <div class="coming-card-info">
-          <p>${movie.release} · ${movie.genre.toUpperCase()}</p>
-          <h3>${movie.title}</h3>
-        </div>
-      </article>
-    `).join("");
+const upcomingMovies = [
+  {
+    id: "cosmic",
+    title: "Beyond the Stars",
+    genre: "Sci-Fi",
+    release: "COMING SOON",
+    image: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1100&q=85"
+  },
+  {
+    id: "unknown",
+    title: "The Unknown",
+    genre: "Thriller",
+    release: "COMING SOON",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1100&q=85"
+  },
+  {
+    id: "last-light",
+    title: "The Last Light",
+    genre: "Drama",
+    release: "COMING SOON",
+    image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1100&q=85"
   }
-
-  // GENRE FILTERS
-  document.querySelectorAll(".filter").forEach(button => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".filter").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      button.classList.add("active");
-      activeGenre = button.dataset.genre;
-      renderMovies();
-    });
-  });
-
-  // SEARCH OVERLAY
-  const searchOverlay = document.getElementById("searchOverlay");
-  const searchTrigger = document.getElementById("searchTrigger");
-  const searchClose = document.getElementById("searchClose");
-  const movieSearch = document.getElementById("movieSearch");
-
-  function openSearch() {
-    searchOverlay.classList.add("open");
-    setTimeout(() => movieSearch.focus(), 100);
-  }
-
-  function closeSearch() {
-    searchOverlay.classList.remove("open");
-  }
-
-  searchTrigger.addEventListener("click", openSearch);
-  searchClose.addEventListener("click", closeSearch);
-
-  searchOverlay.addEventListener("click", event => {
-    if (event.target === searchOverlay) closeSearch();
-  });
-
-  movieSearch.addEventListener("input", event => {
-    searchQuery = event.target.value.trim().toLowerCase();
-    activeGenre = "All";
-
-    document.querySelectorAll(".filter").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.genre === "All"
-      );
-    });
-
-    renderMovies();
-  });
-
-  movieSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      closeSearch();
-      document.getElementById("movies").scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeSearch();
-  });
-
-  // MOBILE NAVIGATION
-  const mobileMenu = document.getElementById("mobileMenu");
-  const navLinks = document.getElementById("navLinks");
-
-  mobileMenu.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    mobileMenu.textContent =
-      navLinks.classList.contains("open") ? "✕" : "☰";
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      mobileMenu.textContent = "☰";
-    });
-  });
-
-  // REVEAL ANIMATIONS
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll(".section-heading, .cinema-feature-content, .brand-statement")
-    .forEach(element => {
-      element.classList.add("reveal");
-      observer.observe(element);
-    });
-
-  // INITIALIZE
-  renderMovies();
-  renderUpcoming();
-
-});
+];
