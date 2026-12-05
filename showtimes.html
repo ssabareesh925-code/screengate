@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore cinema showtimes and choose your next SCREENGATE experience.">
+  <title>Showtimes | SCREENGATE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/showtimes.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>✦</span> SCREENGATE</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="movies.html">Movies</a>
+      <a href="theatres.html">Cinemas</a>
+      <a href="my-bookings.html">My Bookings</a>
+    </nav>
+    <a class="header-cta" href="login.html">Sign In ↗</a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main class="showtime-main">
+    <section class="showtime-hero">
+      <span class="eyebrow">✦ THE PERFECT TIME. THE PERFECT SCREEN.</span>
+      <h1>Choose Your <em>Moment.</em></h1>
+      <p>Your cinematic experience is only a few steps away.</p>
+    </section>
+
+    <section class="showtime-content">
+      <div class="booking-progress">
+        <div class="progress-step complete"><span>01</span> FILM</div>
+        <div class="progress-line"></div>
+        <div class="progress-step active"><span>02</span> SHOWTIME</div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>03</span> SEATS</div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>04</span> CHECKOUT</div>
+      </div>
+
+      <div class="selection-panel">
+        <div class="selection-heading">
+          <div>
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h2>The Details.</h2>
+          </div>
+          <span class="demo-label">SAMPLE SCHEDULE</span>
+        </div>
+
+        <div class="selection-fields">
+          <label>
+            <span>SELECT FILM</span>
+            <select id="movieSelect"></select>
+          </label>
+          <label>
+            <span>SELECT CINEMA</span>
+            <select id="theatreSelect"></select>
+          </label>
+        </div>
+
+        <div class="selected-cinema" id="selectedCinema"></div>
+      </div>
+
+      <section class="date-section">
+        <div class="date-heading">
+          <div>
+            <span class="eyebrow">PLAN YOUR VISIT</span>
+            <h2>Select a <em>Date.</em></h2>
+          </div>
+          <span class="timezone-note">ALL TIMES LOCAL</span>
+        </div>
+        <div class="date-list" id="dateList"></div>
+      </section>
+
+      <section class="showtime-list-section">
+        <div class="date-heading">
+          <div>
+            <span class="eyebrow">AVAILABLE DEMO SESSIONS</span>
+            <h2>Choose Your <em>Show.</em></h2>
+          </div>
+          <span class="timezone-note" id="showCount">00 SHOWS</span>
+        </div>
+
+        <div class="show-format-filter" id="showFormatFilter">
+          <button class="active" data-format="All">All Formats</button>
+          <button data-format="2D">2D</button>
+          <button data-format="3D">3D</button>
+          <button data-format="IMAX">IMAX</button>
+        </div>
+
+        <div class="showtime-grid" id="showtimeGrid"></div>
+      </section>
+
+      <div class="demo-disclaimer">
+        <span>ⓘ</span>
+        <p>Demonstration only. These cinema listings, schedules, prices, and availability indicators are sample data and do not represent live bookings.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">✦ SCREENGATE</a>
+    <p>Reimagining the way you experience cinema.</p>
+    <small>© 2026 SCREENGATE · DEMONSTRATION PLATFORM</small>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/theatre-data.js"></script>
+  <script src="js/showtimes.js"></script>
+</body>
+</html>
